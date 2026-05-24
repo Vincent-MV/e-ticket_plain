@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TicketPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .admin-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+        
+        .admin-tab {
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .admin-tab:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-light);
+        }
+        
+        .admin-tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+        
+        .status-dropdown, .priority-dropdown {
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        
+        .ticket-count-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            margin-left: 5px;
+        }
+        
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+        
+        .tech-badge:hover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        .tech-badge.unassigned {
+            color: var(--text-dim);
+            border-style: dashed;
+        }
+        
+        .tech-avatar {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .assign-option {
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .assign-option:hover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        .tech-info {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <nav class="sidebar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-ticket"></i>
+            <span>TicketPro</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Customer View</a></li>
+            <li><a href="#" class="active"><i class="fa-solid fa-user-gear"></i> Admin Panel</a></li>
+            <li><a href="#"><i class="fa-solid fa-users"></i> Users</a></li>
+            <li><a href="#"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
+            <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+        </ul>
+        
+        <div class="user-info-sidebar">
+            <div class="user-profile">
+                <div class="avatar">AD</div>
+                <div>
+                    <div style="color: white; font-size: 0.9rem;">Admin User</div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">Administrator</div>
+                </div>
+            </div>
+            <a href="index.html">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="top-bar">
+            <div class="welcome-text">
+                <h1>Admin Dashboard</h1>
+                <p>Manage and monitor all support tickets</p>
+            </div>
+            <button class="btn-create" onclick="refreshTable()">
+                <i class="fa-solid fa-rotate-right"></i> Refresh
+            </button>
+        </div>
+
+        <!-- ADMIN TABS -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchTab('all', this)">
+                All Tickets <span class="ticket-count-badge" id="count-all">5</span>
+            </button>
+            <button class="admin-tab" onclick="switchTab('open', this)">
+                Open <span class="ticket-count-badge" id="count-open">2</span>
+            </button>
+            <button class="admin-tab" onclick="switchTab('pending', this)">
+                Pending <span class="ticket-count-badge" id="count-pending">2</span>
+            </button>
+            <button class="admin-tab" onclick="switchTab('resolved', this)">
+                Resolved <span class="ticket-count-badge" id="count-resolved">1</span>
+            </button>
+            <button class="admin-tab" onclick="switchTab('closed', this)">
+                Closed <span class="ticket-count-badge" id="count-closed">0</span>
+            </button>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon blue"><i class="fa-solid fa-ticket"></i></div>
+                <h3 id="stat-total">5</h3>
+                <p>Total Tickets</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon yellow"><i class="fa-solid fa-clock"></i></div>
+                <h3 id="stat-pending">2</h3>
+                <p>Pending</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon green"><i class="fa-solid fa-check-circle"></i></div>
+                <h3 id="stat-resolved">1</h3>
+                <p>Resolved</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon red"><i class="fa-solid fa-exclamation-triangle"></i></div>
+                <h3 id="stat-high">2</h3>
+                <p>High Priority</p>
+            </div>
+        </div>
+
+        <!-- FILTER GROUP -->
+        <div class="filter-group">
+            <select class="filter-select" id="filter-category" onchange="filterTable()">
+                <option value="">All Categories</option>
+                <option value="Technical Issue">Technical Issue</option>
+                <option value="Academic">Academic</option>
+                <option value="Administrative">Administrative</option>
+                <option value="Library">Library</option>
+                <option value="Facilities">Facilities</option>
+            </select>
+            
+            <select class="filter-select" id="filter-priority" onchange="filterTable()">
+                <option value="">All Priorities</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+            
+            <select class="filter-select" id="filter-tech" onchange="filterTable()">
+                <option value="">All Technicians</option>
+                <option value="unassigned">Unassigned</option>
+                <option value="Tech-001">John Smith</option>
+                <option value="Tech-002">Jane Doe</option>
+                <option value="Tech-003">Mike Johnson</option>
+            </select>
+            
+            <input type="text" class="filter-select" id="search-ticket" placeholder="Search ticket ID..." onkeyup="filterTable()" style="width: 180px;">
+        </div>
+
+        <!-- TICKET TABLE -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2><i class="fa-solid fa-list"></i> All Tickets</h2>
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search tickets..." onkeyup="searchTable(this.value)">
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Date Reported</th>
+                        <th>Priority</th>
+                        <th>Assigned To</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ticket-table-body">
+                    <!-- Sample Data -->
+                    <tr data-status="open" data-priority="high" data-category="Technical Issue" data-tech="Tech-001">
+                        <td><span class="ticket-id">#TKT-001</span></td>
+                        <td>Cannot access student portal</td>
+                        <td>Technical Issue</td>
+                        <td>2024-01-15</td>
+                        <td>
+                            <select class="priority-dropdown" onchange="updatePriority(this, 'TKT-001')">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High" selected>High</option>
+                            </select>
+                        </td>
+                        <td>
+                            <span class="tech-badge" onclick="openAssignModal('TKT-001')">
+                                <span class="tech-avatar">JS</span> John Smith
+                            </span>
+                        </td>
+                        <td>
+                            <select class="status-dropdown" onchange="updateStatus(this, 'TKT-001')">
+                                <option value="Open" selected>Open</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Closed">Closed</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View" onclick="viewTicket('#TKT-001')">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit" title="Edit" onclick="editTicket('#TKT-001')">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                                <button class="btn-action btn-delete" title="Delete" onclick="deleteTicket(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr data-status="pending" data-priority="medium" data-category="Administrative" data-tech="unassigned">
+                        <td><span class="ticket-id">#TKT-002</span></td>
+                        <td>Request for ID replacement</td>
+                        <td>Administrative</td>
+                        <td>2024-01-14</td>
+                        <td>
+                            <select class="priority-dropdown" onchange="updatePriority(this, 'TKT-002')">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </td>
+                        <td>
+                            <span class="tech-badge unassigned" onclick="openAssignModal('TKT-002')">
+                                <i class="fa-solid fa-user-plus"></i> Assign
+                            </span>
+                        </td>
+                        <td>
+                            <select class="status-dropdown" onchange="updateStatus(this, 'TKT-002')">
+                                <option value="Open">Open</option>
+                                <option value="Pending" selected>Pending</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Closed">Closed</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View" onclick="viewTicket('#TKT-002')">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit" title="Edit" onclick="editTicket('#TKT-002')">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                                <button class="btn-action btn-delete" title="Delete" onclick="deleteTicket(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr data-status="resolved" data-priority="low" data-category="Academic" data-tech="Tech-002">
+                        <td><span class="ticket-id">#TKT-003</span></td>
+                        <td>Schedule conflict in subjects</td>
+                        <td>Academic</td>
+                        <td>2024-01-13</td>
+                        <td>
+                            <select class="priority-dropdown" onchange="updatePriority(this, 'TKT-003')">
+                                <option value="Low" selected>Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </td>
+                        <td>
+                            <span class="tech-badge">
+                                <span class="tech-avatar">JD</span> Jane Doe
+                            </span>
+                        </td>
+                        <td>
+                            <select class="status-dropdown" onchange="updateStatus(this, 'TKT-003')">
+                                <option value="Open">Open</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Resolved" selected>Resolved</option>
+                                <option value="Closed">Closed</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View" onclick="viewTicket('#TKT-003')">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit" title="Edit" onclick="editTicket('#TKT-003')">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                                <button class="btn-action btn-delete" title="Delete" onclick="deleteTicket(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- ASSIGN MODAL -->
+    <div class="modal-overlay" id="assignModal">
+        <div class="modal" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-user-plus"></i> Assign Technician</h2>
+                <button class="modal-close" onclick="closeAssignModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1rem; color: var(--text-dim);">Select technician for ticket: <strong id="assignTicketId" style="color: var(--primary-color);"></strong></p>
+                
+                <div class="assign-option" onclick="assignTech('Tech-001', 'John Smith', 'JS')">
+                    <div class="tech-info">
+                        <span class="tech-avatar">JS</span>
+                        <div>
+                            <div style="font-weight: 500;">John Smith</div>
+                            <div style="font-size: 0.75rem; color: var(--text-dim);">Network Specialist</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--text-dim);"></i>
+                </div>
+                
+                <div class="assign-option" onclick="assignTech('Tech-002', 'Jane Doe', 'JD')">
+                    <div class="tech-info">
+                        <span class="tech-avatar">JD</span>
+                        <div>
+                            <div style="font-weight: 500;">Jane Doe</div>
+                            <div style="font-size: 0.75rem; color: var(--text-dim);">Hardware Specialist</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--text-dim);"></i>
+                </div>
+                
+                <div class="assign-option" onclick="assignTech('Tech-003', 'Mike Johnson', 'MJ')">
+                    <div class="tech-info">
+                        <span class="tech-avatar">MJ</span>
+                        <div>
+                                                <div>
+                            <div style="font-weight: 500;">Mike Johnson</div>
+                            <div style="font-size: 0.75rem; color: var(--text-dim);">Software Specialist</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--text-dim);"></i>
+                </div>
+                
+                <div class="assign-option" onclick="unassignTech()">
+                    <div class="tech-info">
+                        <span class="tech-avatar" style="background: var(--text-dim);"><i class="fa-solid fa-xmark"></i></span>
+                        <div>
+                            <div style="font-weight: 500;">Unassign</div>
+                            <div style="font-size: 0.75rem; color: var(--text-dim);">Remove technician</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--text-dim);"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let currentAssignTicketId = '';
+        
+        function updateStatus(selectElement, ticketId) {
+            const newStatus = selectElement.value;
+            const row = selectElement.closest('tr');
+            row.setAttribute('data-status', newStatus.toLowerCase());
+            updateStats();
+            updateTabCounts();
+            alert('Ticket ' + ticketId + ' status: ' + newStatus);
+        }
+        
+        function updatePriority(selectElement, ticketId) {
+            const newPriority = selectElement.value;
+            const row = selectElement.closest('tr');
+            row.setAttribute('data-priority', newPriority.toLowerCase());
+            updateStats();
+        }
+        
+        function openAssignModal(ticketId) {
+            currentAssignTicketId = ticketId;
+            document.getElementById('assignTicketId').textContent = ticketId;
+            document.getElementById('assignModal').classList.add('active');
+        }
+        
+        function closeAssignModal() {
+            document.getElementById('assignModal').classList.remove('active');
+            currentAssignTicketId = '';
+        }
+        
+        function assignTech(techId, techName, initials) {
+            const rows = document.querySelectorAll('#ticket-table-body tr');
+            rows.forEach(row => {
+                const ticketCell = row.querySelector('.ticket-id');
+                if (ticketCell && ticketCell.textContent === currentAssignTicketId) {
+                    row.setAttribute('data-tech', techId);
+                    const techCell = row.querySelector('.tech-badge');
+                    if (techCell) {
+                        techCell.className = 'tech-badge';
+                        techCell.innerHTML = '<span class="tech-avatar">' + initials + '</span> ' + techName;
+                    }
+                }
+            });
+            closeAssignModal();
+            alert('Ticket ' + currentAssignTicketId + ' assigned to ' + techName);
+        }
+        
+        function unassignTech() {
+            const rows = document.querySelectorAll('#ticket-table-body tr');
+            rows.forEach(row => {
+                const ticketCell = row.querySelector('.ticket-id');
+                if (ticketCell && ticketCell.textContent === currentAssignTicketId) {
+                    row.setAttribute('data-tech', 'unassigned');
+                    const techCell = row.querySelector('.tech-badge');
+                    if (techCell) {
+                        techCell.className = 'tech-badge unassigned';
+                        techCell.innerHTML = '<i class="fa-solid fa-user-plus"></i> Assign';
+                    }
+                }
+            });
+            closeAssignModal();
+            alert('Ticket ' + currentAssignTicketId + ' unassigned');
+        }
+        
+        function switchTab(status, tabElement) {
+            document.querySelectorAll('.admin-tab').forEach(tab => tab.classList.remove('active'));
+            tabElement.classList.add('active');
+            const rows = document.querySelectorAll('#ticket-table-body tr');
+            rows.forEach(row => {
+                const rowStatus = row.getAttribute('data-status');
+                row.style.display = (status === 'all' || rowStatus === status) ? '' : 'none';
+            });
+        }
+        
+        function filterTable() {
+            const category = document.getElementById('filter-category').value;
+            const priority = document.getElementById('filter-priority').value;
+            const tech = document.getElementById('filter-tech').value;
+            const rows = document.querySelectorAll('#ticket-table-body tr');
+            rows.forEach(row => {
+                const rowCategory = row.getAttribute('data-category');
+                const rowPriority = row.getAttribute('data-priority');
+                const rowTech = row.getAttribute('data-tech');
+                let show = true;
+                if (category && rowCategory !== category) show = false;
+                if (priority && rowPriority !== priority.toLowerCase()) show = false;
+                if (tech && rowTech !== tech) show = false;
+                row.style.display = show ? '' : 'none';
+            });
+        }
+        
+        function searchTable(value) {
+            const term = value.toLowerCase();
+            const rows = document.querySelectorAll('#ticket-table-body tr');
+            rows.forEach(row => {
+                const ticketId = row.querySelector('.ticket-id').textContent.toLowerCase();
+                const description = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                row.style.display = (ticketId.includes(term) || description.includes(term)) ? '' : 'none';
+            });
+        }
+        
+        function updateStats() {
+            const rows = document.querySelectorAll('#ticket-table-body tr');
+            let total = 0, pending = 0, resolved = 0, highPriority = 0;
+            rows.forEach(row => {
+                if (row.style.display === 'none') return;
+                total++;
+                const status = row.getAttribute('data-status');
+                const priority = row.getAttribute('data-priority');
+                if (status === 'pending' || status === 'open') pending++;
+                if (status === 'resolved' || status === 'closed') resolved++;
+                if (priority === 'high') highPriority++;
+            });
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-resolved').textContent = resolved;
+            document.getElementById('stat-high').textContent = highPriority;
+        }
+        
+        function updateTabCounts() {
+            const rows = document.querySelectorAll('#ticket-table-body tr');
+            let open = 0, pending = 0, resolved = 0, closed = 0;
+            rows.forEach(row => {
+                const status = row.getAttribute('data-status');
+                if (status === 'open') open++;
+                if (status === 'pending') pending++;
+                if (status === 'resolved') resolved++;
+                if (status === 'closed') closed++;
+            });
+            document.getElementById('count-all').textContent = rows.length;
+            document.getElementById('count-open').textContent = open;
+            document.getElementById('count-pending').textContent = pending;
+            document.getElementById('count-resolved').textContent = resolved;
+            document.getElementById('count-closed').textContent = closed;
+        }
+        
+        function refreshTable() {
+            document.getElementById('filter-category').value = '';
+            document.getElementById('filter-priority').value = '';
+            document.getElementById('filter-tech').value = '';
+            document.getElementById('search-ticket').value = '';
+            const rows = document.querySelectorAll('#ticket-table-body tr');
+            rows.forEach(row => row.style.display = '');
+            document.querySelectorAll('.admin-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelector('.admin-tab').classList.add('active');
+            updateStats();
+            updateTabCounts();
+            alert('Table refreshed!');
+        }
+        
+        function viewTicket(ticketId) { alert('Viewing ticket: ' + ticketId); }
+        function editTicket(ticketId) { alert('Editing ticket: ' + ticketId); }
+        function deleteTicket(button) {
+            if (confirm('Delete this ticket?')) {
+                button.closest('tr').remove();
+                updateStats();
+                updateTabCounts();
+            }
+        }
+        
+        document.getElementById('assignModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAssignModal();
+        });
+    </script>
+</body>
+</html>

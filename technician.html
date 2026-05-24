@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Dashboard - TicketPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="technician.css">
+    <style>
+        /* Technician-specific styles */
+        .ticket-details-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .ticket-details-card h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .detail-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+        
+        .detail-value {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .device-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .device-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(99, 102, 241, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .ticket-notes {
+            background-color: var(--dark-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .ticket-notes h4 {
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dim);
+        }
+        
+        .note-item {
+            padding: 0.75rem;
+            border-left: 3px solid var(--primary-color);
+            margin-bottom: 0.5rem;
+            background-color: rgba(255,255,255,0.02);
+        }
+        
+        .note-item .note-meta {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-bottom: 0.25rem;
+        }
+        
+        .note-item .note-text {
+            font-size: 0.875rem;
+        }
+        
+        .status-update-form {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .resolution-form textarea {
+            min-height: 80px;
+        }
+        
+        .tech-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+        
+        .tech-tab {
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .tech-tab:hover { background-color: rgba(255,255,255,0.05); color: var(--text-light); }
+        .tech-tab.active { background-color: var(--primary-color); color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <nav class="sidebar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-wrench"></i>
+            <span>TicketPro</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Customer View</a></li>
+            <li><a href="#" class="active"><i class="fa-solid fa-wrench"></i> Technician Panel</a></li>
+            <li><a href="admin.html"><i class="fa-solid fa-user-gear"></i> Admin Panel</a></li>
+            <li><a href="#"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
+            <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+        </ul>
+        
+        <div class="user-info-sidebar">
+            <div class="user-profile">
+                <div class="avatar">TS</div>
+                <div>
+                    <div style="color: white; font-size: 0.9rem;">Tech Smith</div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">Technician</div>
+                </div>
+            </div>
+            <a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="top-bar">
+            <div class="welcome-text">
+                <h1>Technician Dashboard</h1>
+                <p>Manage and resolve assigned tickets</p>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tech-tabs">
+            <button class="tech-tab active" onclick="switchTechTab('all', this)">
+                All Assigned <span class="ticket-count-badge">3</span>
+            </button>
+            <button class="tech-tab" onclick="switchTechTab('in-progress', this)">
+                In Progress <span class="ticket-count-badge">1</span>
+            </button>
+            <button class="tech-tab" onclick="switchTechTab('resolved', this)">
+                Resolved <span class="ticket-count-badge">2</span>
+            </button>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon blue"><i class="fa-solid fa-ticket"></i></div>
+                <h3 id="stat-total">3</h3>
+                <p>Assigned Tickets</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon yellow"><i class="fa-solid fa-spinner"></i></div>
+                <h3 id="stat-progress">1</h3>
+                <p>In Progress</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon green"><i class="fa-solid fa-check-circle"></i></div>
+                <h3 id="stat-resolved">2</h3>
+                <p>Resolved</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon red"><i class="fa-solid fa-clock"></i></div>
+                <h3 id="stat-pending">0</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+
+        <!-- TICKET TABLE -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2><i class="fa-solid fa-list"></i> My Assigned Tickets</h2>
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search tickets..." onkeyup="searchTable(this.value)">
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Customer Info</th>
+                        <th>Device Info</th>
+                        <th>Problem Description</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ticket-table-body">
+                    <!-- Ticket 1 -->
+                    <tr data-status="in-progress">
+                        <td><span class="ticket-id">#TKT-001</span></td>
+                        <td>
+                            <div class="user-info">
+                                <span class="user-avatar">JD</span>
+                                <div>
+                                    <div style="font-weight: 500;">Juan Dela Cruz</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">juan@email.com</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">0932 123 4567</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="device-info">
+                                <i class="fa-solid fa-laptop device-icon"></i>
+                                <div>
+                                    <div style="font-weight: 500;">Dell Laptop</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">Inspiron 15</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">Institutional</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Cannot access student portal - login error showing invalid credentials even after password reset</td>
+                        <td>
+                            <select class="priority-dropdown" onchange="updatePriority(this, 'TKT-001')">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High" selected>High</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select class="status-dropdown" onchange="updateStatus(this, 'TKT-001')">
+                                <option value="Open">Open</option>
+                                <option value="In Progress" selected>In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View Details" onclick="viewDetails('TKT-001')">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit" title="Update" onclick="updateTicket('TKT-001')">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                                <button class="btn-action btn-delete" title="Delete" onclick="deleteTicket(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Ticket 2 -->
+                    <tr data-status="resolved">
+                        <td><span class="ticket-id">#TKT-003</span></td>
+                        <td>
+                            <div class="user-info">
+                                <span class="user-avatar">MJ</span>
+                                <div>
+                                    <div style="font-weight: 500;">Maria Jones</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">maria@email.com</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">0915 987 6543</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="device-info">
+                                <i class="fa-solid fa-desktop device-icon"></i>
+                                <div>
+                                    <div style="font-weight: 500;">HP Desktop</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">ProDesk 400</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">Institutional</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Schedule conflict in subjects - cannot enroll in desired courses</td>
+                        <td>
+                            <select class="priority-dropdown" onchange="updatePriority(this, 'TKT-003')">
+                                <option value="Low" selected>Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select class="status-dropdown" onchange="updateStatus(this, 'TKT-003')">
+                                <option value="Open">Open</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved" selected>Resolved</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View Details" onclick="viewDetails('TKT-003')">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit" title="Update" onclick="updateTicket('TKT-003')">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                                <button class="btn-action btn-delete" title="Delete" onclick="deleteTicket(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Ticket 3 -->
+                    <tr data-status="resolved">
+                        <td><span class="ticket-id">#TKT-005</span></td>
+                        <td>
+                            <div class="user-info">
+                                <span class="user-avatar">RC</span>
+                                <div>
+                                    <div style="font-weight: 500;">Robert Chen</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">robert@email.com</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">0908 111 2222</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="device-info">
+                                <i class="fa-solid fa-tablet-alt device-icon"></i>
+                                <div>
+                                    <div style="font-weight: 500;">Apple iPad</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">iPad Pro 11"</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">Own Device</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Cannot connect to school WiFi network with personal tablet</td>
+                        <td>
+                            <select class="priority-dropdown" onchange="updatePriority(this, 'TKT-005')">
+                                <option value="Low" selected>Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select class="status-dropdown" onchange="updateStatus(this, 'TKT-005')">
+                                <option value="Open">Open</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved" selected>Resolved</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View Details" onclick="viewDetails('TKT-005')">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit" title="Update" onclick="updateTicket('TKT-005')">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                                <button class="btn-action btn-delete" title="Delete" onclick="deleteTicket(this)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- TICKET DETAILS MODAL -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-ticket"></i> Ticket Details</h2>
+                <button class="modal-close" onclick="closeDetailsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                                <!-- Customer Info -->
+                <div class="ticket-details-card">
+                    <h3><i class="fa-solid fa-user"></i> Customer Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Full Name</span>
+                            <span class="detail-value">Juan Dela Cruz</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Email</span>
+                            <span class="detail-value">juan@email.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Mobile Number</span>
+                            <span class="detail-value">0932 123 4567</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">User Type</span>
+                            <span class="detail-value">Student</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Student No / Employee ID</span>
+                            <span class="detail-value">2024-00001</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Course / Department</span>
+                            <span class="detail-value">BSIT - 3rd Year</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">College</span>
+                            <span class="detail-value">CIT</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Campus</span>
+                            <span class="detail-value">Main Campus</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Device Info -->
+                <div class="ticket-details-card">
+                    <h3><i class="fa-solid fa-desktop"></i> Device Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Device ID</span>
+                            <span class="detail-value">DEV-4521</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Device Type</span>
+                            <span class="detail-value">Laptop</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Brand</span>
+                            <span class="detail-value">Dell</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Model</span>
+                            <span class="detail-value">Inspiron 15 5520</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Device Ownership</span>
+                            <span class="detail-value">Institutional</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Serial Number</span>
+                            <span class="detail-value">SN-2024-5520-ABC</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Location Info -->
+                <div class="ticket-details-card">
+                    <h3><i class="fa-solid fa-location-dot"></i> Location</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Room</span>
+                            <span class="detail-value">Room 301</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Building</span>
+                            <span class="detail-value">Building A - CIT Building</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Campus</span>
+                            <span class="detail-value">Main Campus</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ticket Info -->
+                <div class="ticket-details-card">
+                    <h3><i class="fa-solid fa-ticket"></i> Ticket Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Ticket ID</span>
+                            <span class="detail-value" id="detail-ticket-id">#TKT-001</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Date Reported</span>
+                            <span class="detail-value">2024-01-15</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Priority</span>
+                            <span class="detail-value"><span class="badge badge-high">High</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Status</span>
+                            <span class="detail-value"><span class="badge badge-pending">In Progress</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Category</span>
+                            <span class="detail-value">Technical Issue</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Assigned To</span>
+                            <span class="detail-value">Tech Smith</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Problem Description -->
+                <div class="ticket-details-card">
+                    <h3><i class="fa-solid fa-circle-exclamation"></i> Problem Description</h3>
+                    <p style="color: var(--text-light); line-height: 1.6;">
+                        Cannot access student portal - login error showing invalid credentials even after password reset. 
+                        Already tried clearing browser cache and cookies. The error message says "Invalid credentials" 
+                        even though I'm sure the password is correct. This started yesterday after the system maintenance.
+                    </p>
+                </div>
+                
+                <!-- Notes -->
+                <div class="ticket-notes">
+                    <h4><i class="fa-solid fa-note-sticky"></i> Notes / Updates</h4>
+                    <div class="note-item">
+                        <div class="note-meta">2024-01-16 09:30 AM - Tech Smith</div>
+                        <div class="note-text">Checked user credentials in Active Directory - account is active. Issue might be related to portal database sync.</div>
+                    </div>
+                    <div class="note-item">
+                        <div class="note-meta">2024-01-15 02:15 PM - Tech Smith</div>
+                        <div class="note-text">Ticket assigned to me. Contacted user for additional details.</div>
+                    </div>
+                </div>
+                
+                <!-- Resolution Form -->
+                <div class="status-update-form">
+                    <h4><i class="fa-solid fa-pen-to-square"></i> Add Resolution Note</h4>
+                    <div class="resolution-form">
+                        <div class="form-group">
+                            <label>Resolution Notes</label>
+                            <textarea placeholder="Describe the solution or update..."></textarea>
+                        </div>
+                        <button class="btn-submit-ticket" onclick="addNote()">
+                            <i class="fa-solid fa-plus"></i> Add Note
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeDetailsModal()">Close</button>
+                <button class="btn-submit-ticket" onclick="resolveTicket()">
+                    <i class="fa-solid fa-check"></i> Mark as Resolved
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Technician-specific functions
+        let currentTicketId = '';
+        
+        function viewDetails(ticketId) {
+            currentTicketId = ticketId;
+            document.getElementById('detail-ticket-id').textContent = '#' + ticketId;
+            document.getElementById('detailsModal').classList.add('active');
+        }
+        
+        function closeDetailsModal() {
+            document.getElementById('detailsModal').classList.remove('active');
+            currentTicketId = '';
+        }
+        
+        function addNote() {
+            alert('Note added to ticket ' + currentTicketId);
+        }
+        
+        function resolveTicket() {
+            alert('Ticket ' + currentTicketId + ' marked as resolved!');
+            closeDetailsModal();
+        }
+        
+        function switchTechTab(status, tabElement) {
+            document.querySelectorAll('.tech-tab').forEach(tab => tab.classList.remove('active'));
+            tabElement.classList.add('active');
+            
+            const rows = document.querySelectorAll('#ticket-table-body tr');
+            rows.forEach(row => {
+                const rowStatus = row.getAttribute('data-status');
+                if (status === 'all' || rowStatus === status) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        function updateTicket(ticketId) {
+            alert('Update ticket: ' + ticketId);
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('detailsModal').addEventListener('click', function(e) {
+            if (e.target === this) closeDetailsModal();
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            setupSearch();
+        });
+    </script>
+</body>
+</html>

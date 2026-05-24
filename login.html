@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TicketPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-ticket"></i>
+            <span>TicketPro</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="#"><i class="fa-solid fa-circle-info"></i> About</a></li>
+            <li><a href="#"><i class="fa-solid fa-headset"></i> Contact</a></li>
+        </ul>
+        
+        <div class="user-info-sidebar">
+            <p style="color: var(--text-dim); font-size: 0.875rem;">
+                Don't have an account?
+            </p>
+            <a href="signup.html" class="btn-link">
+                Sign Up
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content hero-bg">
+        <div class="bg-graphic"></div>
+        
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-icon">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </div>
+                <h1>Welcome Back</h1>
+                <p>Sign in to your account</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <!-- Username -->
+                <div class="form-group">
+                    <label>Username <span class="required">*</span></label>
+                    <input type="text" 
+                           name="username" 
+                           placeholder="Enter your username" 
+                           required>
+                </div>
+                
+                <!-- Password -->
+                <div class="form-group">
+                    <label>Password <span class="required">*</span></label>
+                    <div class="password-input-wrapper">
+                        <input type="password" 
+                               name="password" 
+                               id="passwordInput"
+                               placeholder="Enter your password" 
+                               required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- User Type Dropdown -->
+                <div class="form-group">
+                    <label>Login as <span class="required">*</span></label>
+                    <select name="user_type" required>
+                        <option value="">Select User Type</option>
+                        <option value="customer">Customer</option>
+                        <option value="technician">Technician</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                
+                <!-- Remember Me & Forgot Password -->
+                <div class="form-options">
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+                
+                <!-- Login Button -->
+                <button type="submit" class="btn-login">
+                    <i class="fa-solid fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+            </div>
+            
+            <div class="back-home">
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="login.js"></script>
+</body>
+</html>

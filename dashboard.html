@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TicketPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-ticket"></i>
+            <span>TicketPro</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="#"><i class="fa-solid fa-layer-group"></i> My Tickets</a></li>
+            <li><a href="#"><i class="fa-solid fa-chart-pie"></i> Analytics</a></li>
+            <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+        </ul>
+        
+        <div class="user-info-sidebar">
+            <div class="user-profile">
+                <div class="avatar">JD</div>
+                <div>
+                    <div style="color: white; font-size: 0.9rem;">Juan Dela Cruz</div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">Student</div>
+                </div>
+            </div>
+            <a href="index.html" style="color: var(--text-dim); text-decoration: none; font-size: 0.8rem; display: block; margin-top: 1rem;">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="top-bar">
+            <div class="welcome-text">
+                <h1>Welcome back, Juan!</h1>
+                <p>Here's an overview of your support tickets</p>
+            </div>
+            <button class="btn-create" onclick="openModal()">
+                <i class="fa-solid fa-plus"></i> Create Ticket
+            </button>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon blue"><i class="fa-solid fa-ticket"></i></div>
+                <h3>12</h3>
+                <p>Total Tickets</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon yellow"><i class="fa-solid fa-clock"></i></div>
+                <h3>5</h3>
+                <p>Pending</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon green"><i class="fa-solid fa-check-circle"></i></div>
+                <h3>4</h3>
+                <p>Resolved</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon red"><i class="fa-solid fa-exclamation-circle"></i></div>
+                <h3>3</h3>
+                <p>High Priority</p>
+            </div>
+        </div>
+
+        <!-- TICKET TABLE -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2><i class="fa-solid fa-list"></i> My Tickets</h2>
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search tickets...">
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Date Reported</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="ticket-id">#TKT-001</span></td>
+                        <td>Cannot access student portal</td>
+                        <td>Technical Issue</td>
+                        <td>2024-01-15</td>
+                        <td><span class="badge badge-high">High</span></td>
+                        <td><span class="badge badge-pending">Pending</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View"><i class="fa-solid fa-eye"></i></button>
+                                <button class="btn-action btn-edit" title="Edit"><i class="fa-solid fa-pencil"></i></button>
+                                <button class="btn-action btn-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="ticket-id">#TKT-002</span></td>
+                        <td>Request for ID replacement</td>
+                        <td>Administrative</td>
+                        <td>2024-01-14</td>
+                        <td><span class="badge badge-medium">Medium</span></td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View"><i class="fa-solid fa-eye"></i></button>
+                                <button class="btn-action btn-edit" title="Edit"><i class="fa-solid fa-pencil"></i></button>
+                                <button class="btn-action btn-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="ticket-id">#TKT-003</span></td>
+                        <td>Schedule conflict in subjects</td>
+                        <td>Academic</td>
+                        <td>2024-01-13</td>
+                        <td><span class="badge badge-low">Low</span></td>
+                        <td><span class="badge badge-resolved">Resolved</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View"><i class="fa-solid fa-eye"></i></button>
+                                <button class="btn-action btn-edit" title="Edit"><i class="fa-solid fa-pencil"></i></button>
+                                <button class="btn-action btn-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="ticket-id">#TKT-004</span></td>
+                        <td>Library book overdue issue</td>
+                        <td>Library</td>
+                        <td>2024-01-12</td>
+                        <td><span class="badge badge-low">Low</span></td>
+                        <td><span class="badge badge-closed">Closed</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View"><i class="fa-solid fa-eye"></i></button>
+                                <button class="btn-action btn-edit" title="Edit"><i class="fa-solid fa-pencil"></i></button>
+                                <button class="btn-action btn-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="ticket-id">#TKT-005</span></td>
+                        <td>WiFi not working in building</td>
+                        <td>Technical Issue</td>
+                        <td>2024-01-11</td>
+                        <td><span class="badge badge-high">High</span></td>
+                        <td><span class="badge badge-pending">Pending</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="View"><i class="fa-solid fa-eye"></i></button>
+                                <button class="btn-action btn-edit" title="Edit"><i class="fa-solid fa-pencil"></i></button>
+                                <button class="btn-action btn-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+        <!-- CREATE TICKET MODAL -->
+    <div class="modal-overlay" id="createTicketModal">
+        <div class="modal" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-plus-circle"></i> Create New Ticket</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createTicketForm">
+                    <!-- Auto-generated fields display -->
+                    <div class="auto-generated-info">
+                        <div class="info-row">
+                            <span class="info-label">Ticket ID:</span>
+                            <span class="info-value">Auto-generated</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Date Reported:</span>
+                            <span class="info-value" id="currentDate"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Customer ID:</span>
+                            <span class="info-value">CUS-001 (Logged In)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Device ID:</span>
+                            <span class="info-value">Auto-generated</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Ticket Status:</span>
+                            <span class="info-value">Open</span>
+                        </div>
+                    </div>
+                    
+                    <hr class="divider">
+                    
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label>Description <span class="required">*</span></label>
+                        <textarea name="description" placeholder="Describe your issue in detail..." required></textarea>
+                    </div>
+                    
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label>Category <span class="required">*</span></label>
+                        <select name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="technical">Hardware</option>
+                            <option value="academic">Software</option>
+                            <option value="administrative">network</option>
+                            <option value="library">infrastructure</option>
+                            <option value="facilities">account</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Priority -->
+                    <div class="form-group">
+                        <label>Priority <span class="required">*</span></label>
+                        <select name="priority" required>
+                            <option value="">Select Priority</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Location Fields -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Room <span class="required">*</span></label>
+                            <input type="text" name="room" placeholder="e.g., 101, Lab-1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Building ID <span class="required">*</span></label>
+                            <input type="text" name="building_id" placeholder="e.g., BLDG-A" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Campus ID <span class="required">*</span></label>
+                            <input type="text" name="campus_id" placeholder="e.g., CAMP-01" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Device Ownership -->
+                    <div class="form-group">
+                        <label>Device Ownership <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="device_own" value="own" required>
+                                <span>Own Device</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="device_own" value="institutional" required>
+                                <span>Institutional Device</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Device Details -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Device Type <span class="required">*</span></label>
+                            <select name="device_type" required>
+                                <option value="">Select Device Type</option>
+                                <option value="laptop">Laptop</option>
+                                <option value="desktop">Desktop</option>
+                                <option value="printer">Printer</option>
+                                <option value="projector">Projector</option>
+                                <option value="router">Switch</option>
+                             
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Brand <span class="required">*</span></label>
+                            <input type="text" name="brand" placeholder="e.g., Dell, HP, Lenovo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Model</label>
+                            <input type="text" name="model" placeholder="e.g., Inspiron 15">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn-submit-ticket" onclick="submitTicket()">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Ticket
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
